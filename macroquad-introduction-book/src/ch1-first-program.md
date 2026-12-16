@@ -93,20 +93,20 @@ Det behövs en HTML-fil för att visa spelet. Skapa `index.html` i roten av proj
 {{#include game.html}}
 ```
 
-För att spelet ska fungera i webbläsaren behöver vi även en JavaScript-fil
-som heter `mq_js_bundle.js`. Filen tillhandahålls av Macroquad och fungerar
-som en brygga mellan den kompilerade WebAssembly-filen (WASM) och
-webbläsaren, så att spelet kan använda webbläsarens API:er för exempelvis
-grafik, ljud och inmatning.
+Det behövs även en JavaScript-fil för att spelet ska fungera i webbläsaren.
+Filen tillhandahålls av Macroquad och heter `mq_js_bundle.js`. Den fungerar
+som en mellanhand mellan WebAssembly-binären (WASM) och webbläsaren. Genom
+den kan spelet interagera med webbläsarens API för att hantera grafik,
+ljud och hantering av knapptryckningar.
 
-Ladda ner filen genom att köra följande kommando i roten av projektet:
+Filen kan laddas ner från Macroquad genom att köra nedanstående kommando:
 
 ```sh
 curl -LO https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js
 ```
 
-Nu ska du ha både `index.html` och `mq_js_bundle.js` i roten av projektet.
-Kom ihåg att lägga till båda filerna i ditt Git-repository.
+Efter detta har du både `index.html` och `mq_js_bundle.js` i projektets
+rotkatalog. Glöm inte att lägg till bägge filerna i ditt Git-repository.
 
 Följande Github Actions Workflow kompilerar spelet till WASM och lägger i ordning alla filer så att spelet funkar på webben. Koden skall placeras i `.github/workflows/deploy.yml`.
 
