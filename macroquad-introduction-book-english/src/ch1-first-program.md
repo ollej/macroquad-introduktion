@@ -125,6 +125,21 @@ the root of the project/crate and add the following content:
 {{#include game.html}}
 ```
 
+For the game to work in the browser, we also need a JavaScript file called
+`mq_js_bundle.js`. This file is provided by Macroquad and acts as a bridge
+between the WebAssembly (WASM) binary and the browser, allowing the game
+to interact with browser APIs for things like graphics, audio and input.
+
+Download the file by running the following command from the root of your
+project:
+
+```sh
+curl -LO https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js
+```
+
+You should now have both `index.html` and `mq_js_bundle.js` in the root of
+your project. Remember to add both files to your Git repository.
+
 The following GitHub Actions Workflow will compile the game to WASM and put
 all files in place so that the game will work on the web. Place the code in
 `.github/workflows/deploy.yml`.
